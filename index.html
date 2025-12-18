@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Content Builder</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 { color: var(--primary); font-size: 2.5rem; margin-bottom: 10px; }
+        .subtitle { font-size: 1.1rem; color: var(--secondary); }
+
+        .form-section {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        h2 { border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 30px; font-size: 1.3rem; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        .field { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); outline: none; }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.1s;
+        }
+
+        .btn-main:active { transform: scale(0.98); }
+
+        /* Result Styles */
+        #results { display: none; margin-top: 40px; }
+        .result-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .result-header h3 { margin: 0; color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .copy-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .copy-btn:hover { background: var(--primary); color: white; }
+
+        textarea.output-box {
+            width: 100%;
+            height: 80px;
+            border: 1px dashed #cbd5e1;
+            background: #fafafa;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Resume Content Builder</h1>
+        <p class="subtitle">Generate professional wording for every section of your resume.</p>
+    </header>
+
+    <div class="form-section">
+        <h2>1. Personal & Contact</h2>
+        <div class="grid">
+            <div class="field">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="e.g., Alex Rivera">
+            </div>
+            <div class="field">
+                <label>Contact Link (LinkedIn/GitHub/Email)</label>
+                <input type="text" id="links" placeholder="e.g., linkedin.com/in/alexrivera">
+            </div>
+        </div>
+
+        <h2>2. Education & Experience</h2>
+        <div class="field">
+            <label>Education Details</label>
+            <input type="text" id="education" placeholder="e.g., B.S. in Computer Science, State University (2025)">
+        </div>
+        <div class="grid">
+            <div class="field">
+                <label>Target Job Title</label>
+                <input type="text" id="role" placeholder="e.g., Junior Developer">
+            </div>
+            <div class="field">
+                <label>Experience Level</label>
+                <select id="level">
+                    <option value="Fresher">Fresher (Student/Graduate)</option>
+                    <option value="Intern">Intern (Some Practical Experience)</option>
+                </select>
+            </div>
+        </div>
+        <div class="field">
+            <label>Work Experience / Major Project</label>
+            <textarea id="work" placeholder="Describe a project or a previous job role briefly..."></textarea>
+        </div>
+
+        <h2>3. Skills & Goals</h2>
+        <div class="field">
+            <label>Technical Skills (comma separated)</label>
+            <input type="text" id="techSkills" placeholder="e.g., HTML, CSS, JavaScript, React">
+        </div>
+        <div class="field">
+            <label>Select Soft Skills</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" class="soft" value="Effective Communication"> Communication</label>
+                <label><input type="checkbox" class="soft" value="Collaborative Teamwork"> Teamwork</label>
+                <label><input type="checkbox" class="soft" value="Problem-solving"> Problem-solving</label>
+                <label><input type="checkbox" class="soft" value="Time Management"> Time Management</label>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="field">
+                <label>Languages Known</label>
+                <input type="text" id="languages" placeholder="e.g., English, Hindi, French">
+            </div>
+            <div class="field">
+                <label>Reference (Optional)</label>
+                <input type="text" id="reference" placeholder="e.g., Dr. Smith (Professor)">
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="generateContent()">Build My Resume Content</button>
+    </div>
+
+    <div id="results">
+        <h2 style="text-align: center;">Your Generated Content</h2>
+        
+        <div class="result-item">
+            <div class="result-header"><h3>Resume Header</h3><button class="copy-btn" onclick="copy('nameOut')">Copy</button></div>
+            <textarea id="nameOut" class="output-box" style="height: 50px; font-weight: bold;"></textarea>
+        </div>
+
+        <div class="result-item">
+            <div class="result-header"><h3>Professional Summary</h3><button class="copy-btn" onclick="copy('sumOut')">Copy</button></div>
+            <textarea id="sumOut" class="output-box" style="height: 120px;"></textarea>
+        </div>
+
+        <div class="result-item">
+            <div class="result-header"><h3>Work/Project Highlights</h3><button class="copy-btn" onclick="copy('workOut')">Copy</button></div>
+            <textarea id="workOut" class="output-box" style="height: 100px;"></textarea>
+        </div>
+
+        <div class="result-item">
+            <div class="result-header"><h3>Technical & Soft Skills</h3><button class="copy-btn" onclick="copy('skillOut')">Copy</button></div>
+            <textarea id="skillOut" class="output-box" style="height: 100px;"></textarea>
+        </div>
+
+        <div class="result-item">
+            <div class="result-header"><h3>Languages & References</h3><button class="copy-btn" onclick="copy('refOut')">Copy</button></div>
+            <textarea id="refOut" class="output-box" style="height: 80px;"></textarea>
+        </div>
+    </div>
+</div>
+
+<script>
+    function generateContent() {
+        // Collect Inputs
+        const name = document.getElementById('name').value || "[FULL NAME]";
+        const links = document.getElementById('links').value || "[Link/Email]";
+        const role = document.getElementById('role').value || "[Target Role]";
+        const level = document.getElementById('level').value;
+        const edu = document.getElementById('education').value || "[Education Details]";
+        const tech = document.getElementById('techSkills').value || "[Skills]";
+        const work = document.getElementById('work').value;
+        const lang = document.getElementById('languages').value || "English";
+        const ref = document.getElementById('reference').value;
+
+        // Get Soft Skills
+        let softs = [];
+        document.querySelectorAll('.soft:checked').forEach(i => softs.push(i.value));
+
+        // 1. Logic for Header (NAME INCLUDED HERE)
+        document.getElementById('nameOut').value = `${name.toUpperCase()}\n${role} | ${links}`;
+
+        // 2. Logic for Summary (NAME INCLUDED HERE)
+        const summaryText = `Dedicated and highly motivated ${level}, ${name}, with a strong academic foundation in ${edu}. Aspiring to leverage my skills in ${tech.split(',')[0]} to contribute effectively as a ${role}. Known for ${softs.join(', ') || 'professionalism'} and a commitment to continuous learning.`;
+        document.getElementById('sumOut').value = summaryText;
+
+        // 3. Logic for Work/Project
+        const experienceText = work 
+            ? `Demonstrated professional growth through: ${work}. Proven ability to manage responsibilities, meet deadlines, and apply ${tech.split(',')[1] || 'technical concepts'} in practical scenarios.`
+            : `Academic Projects: Focused on applying ${tech} to solve real-world problems. Actively seeking a ${role} role to translate theoretical knowledge into professional contributions.`;
+        document.getElementById('workOut').value = experienceText;
+
+        // 4. Logic for Skills
+        const skillText = `Technical Skills: ${tech}\nSoft Skills: ${softs.join(', ')}`;
+        document.getElementById('skillOut').value = skillText;
+
+        // 5. Logic for Lang/Ref
+        const refText = `Languages: ${lang}\nReferences: ${ref ? ref : 'Available upon request.'}`;
+        document.getElementById('refOut').value = refText;
+
+        // Reveal Results
+        document.getElementById('results').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('results').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function copy(id) {
+        const text = document.getElementById(id);
+        text.select();
+        document.execCommand('copy');
+        alert("Copied to clipboard!");
+    }
+</script>
+
+</body>
+</html>
